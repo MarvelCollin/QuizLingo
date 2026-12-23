@@ -57,6 +57,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: `dist${BASE}`,
       emptyOutDir: true,
+      assetsInlineLimit: 0,
     },
   }
 })
