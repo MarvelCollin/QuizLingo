@@ -49,11 +49,20 @@ const vercelApi = (): Plugin => ({
   },
 })
 
+const woff2Only = (): Plugin => ({
+  name: 'woff2-only',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!/@fontsource.+\.css$/.test(id)) return
+    return code.replace(/,\s*url\([^)]+\.woff\)\s*format\((['"])woff\1\)/g, '')
+  },
+})
+
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), 'TURSO_'))
   return {
     base: BASE,
-    plugins: [react(), tailwindcss(), vercelApi()],
+    plugins: [woff2Only(), react(), tailwindcss(), vercelApi()],
     build: {
       outDir: `dist${BASE}`,
       emptyOutDir: true,
